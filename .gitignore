@@ -1,4 +1,8 @@
-# data/ and *.pt are already ignored by robot-learning-notebook/.gitignore
+data/
+checkpoints/
+*.pt
 logs/
+.venv/
 __pycache__/
 .pytest_cache/
+.DS_Store

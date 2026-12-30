@@ -36,7 +36,7 @@ repel = 1.0 # how hard tokens that ignore each other push their frames apart
 torch.manual_seed(1337)
 assert n_free + 2 * n_dial + 3 * n_gyro == n_embd // n_head
 
-# python download_data.py --only tinyshakespeare   (reuses ../nanoGPT/ShakespeareText.txt)
+# python download_data.py --only tinyshakespeare
 with open('data/tinyshakespeare/input.txt', 'r', encoding='utf-8') as f:
     text = f.read()
 

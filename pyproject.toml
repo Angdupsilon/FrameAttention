@@ -1,0 +1,17 @@
+[project]
+name = "frame-attention"
+version = "0.1.0"
+description = "Testing whether Frame Attention binds features to objects better than ordinary attention"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.3",
+    "pillow>=12.3.0",
+    "torch>=2.14.1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false

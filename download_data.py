@@ -84,10 +84,6 @@ def get_boxes(args):
 
 def get_tinyshakespeare(args):
     path = os.path.join(DATA, "tinyshakespeare", "input.txt")
-    local = os.path.join(ROOT, "..", "nanoGPT", "ShakespeareText.txt")  # already in robot-learning-notebook
-    if not os.path.exists(path) and os.path.exists(local):
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        shutil.copyfile(local, path)
     url = "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
     download(url, path)  # no-op if the file is already there
     print(f"  tinyshakespeare: {path} ({human(os.path.getsize(path))})")

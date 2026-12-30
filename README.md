@@ -54,28 +54,28 @@ nothing reads.
 
 ## Setup
 
-**On the Mac (your uv environment).** PyTorch, numpy and pillow are already in
-`robot-learning-notebook/uv.lock`, so nothing gets added to `pyproject.toml`:
+**On the Mac.** [uv](https://docs.astral.sh/uv/) installs everything from `pyproject.toml`
+on the first `uv run`:
 
 ```bash
-cd robot-learning-notebook/FrameAttention
-uv run --with pytest pytest tests -q          # 37 tests, about 1 minute (1 skips without scikit-learn)
+cd FrameAttention
+uv run pytest tests -q                        # 37 tests, about 1 minute (1 skips without scikit-learn)
 uv run python download_data.py --only shapes boxes tinyshakespeare
 uv run python train.py --task shapes --variant D --preset quick
 ```
 
 **On the DGX Spark.** Use NVIDIA's container, which has a PyTorch build for the GB10 GPU.
-Commit and push `FrameAttention/` first. `data/` is gitignored, so download the data on the
+Commit and push first. `data/` is gitignored, so download the data on the
 Spark itself.
 
 ```bash
-git clone <your robot-learning-notebook repo> && cd robot-learning-notebook
-bash FrameAttention/spark_setup.sh            # prints the torch version and GPU, then gives a shell
+git clone <this repo> && cd FrameAttention
+bash spark_setup.sh                           # prints the torch version and GPU, then gives a shell
 python -m pytest tests -q                     # inside the container: 37 tests
 ```
 
 Files the container creates in `data/` and `runs/` are owned by root; run
-`sudo chown -R $USER FrameAttention` on the host if that gets in the way.
+`sudo chown -R $USER .` in the repo on the host if that gets in the way.
 
 ## Step 1: data
 
@@ -90,7 +90,7 @@ python download_data.py --only movi_a --movi-shards 4        # smoke test: 4 sha
 |---|---|---|---|
 | shapes | generated locally | 1.8 GB | 110k scenes, about 1 min with 2 cores |
 | boxes | generated locally | 60 MB | 215k stories, about 15 s |
-| tinyshakespeare | copied from `../nanoGPT/ShakespeareText.txt` | 1 MB | only for `frame_gpt.py` |
+| tinyshakespeare | downloaded from Karpathy's char-rnn repo | 1 MB | only for `frame_gpt.py` |
 | clevrtex | 7 archives from Oxford | printed before download | 5 parts + OOD + CAMO; converted to 128×128 |
 | movi_a | TFDS shards from Google's public bucket | printed before download | keeps 1 frame + 8 steps of flow per video |
 
